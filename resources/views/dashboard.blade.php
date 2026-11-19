@@ -9,6 +9,11 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
+                    @if (session('error'))
+                        <div class="mb-4 rounded border border-red-400 bg-red-100 px-4 py-3 text-sm text-red-600">
+                            {{ session('error') }}
+                        </div>
+                    @endif
                     {{ __("You're logged in!") }}
                 </div>
             </div>
