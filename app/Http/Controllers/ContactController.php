@@ -12,9 +12,22 @@ class ContactController extends Controller
 {
     public function index(Request $request): View
     {
-        $contacts = $request->user()->contacts()->latest()->get();
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:255'],
+        ]);
+        $search = trim($validated['search'] ?? '');
+        $query = $request->user()->contacts();
 
-        return view('contacts.index', compact('contacts'));
+        if ($search !== '') {
+            $query->where(function ($query) use ($search) {
+                $query->where('name', 'LIKE', "%{$search}%")
+                    ->orWhere('email', 'LIKE', "%{$search}%");
+            });
+        }
+
+        $contacts = $query->latest()->get();
+
+        return view('contacts.index', compact('contacts', 'search'));
     }
 
     public function create(): View

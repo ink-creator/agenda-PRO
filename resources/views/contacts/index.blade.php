@@ -21,15 +21,48 @@
                 </div>
             @endif
 
+            <div class="mb-8">
+                <form action="{{ route('contacts.index') }}" method="GET" class="flex flex-col gap-3 sm:flex-row">
+                    <div class="group relative min-w-0 flex-1">
+                        <label for="contact-search" class="sr-only">Buscar contatos por nome ou e-mail</label>
+                        <input id="contact-search" type="search" name="search" value="{{ $search }}"
+                            placeholder="Buscar por nome ou e-mail..."
+                            class="w-full rounded-xl border-0 bg-white py-4 pl-12 pr-4 shadow-sm transition duration-300 focus:ring-2 focus:ring-indigo-500">
+                        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400 transition-colors group-focus-within:text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                    <div class="flex shrink-0 gap-2">
+                        <button type="submit" class="flex-1 rounded-xl bg-indigo-600 px-6 py-3 font-bold text-white shadow-md transition hover:bg-indigo-700 active:scale-95 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 sm:flex-none">
+                            Buscar
+                        </button>
+                        @if ($search !== '')
+                            <a href="{{ route('contacts.index') }}" class="inline-flex items-center justify-center rounded-xl px-4 py-3 font-semibold text-gray-500 transition hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                Limpar
+                            </a>
+                        @endif
+                    </div>
+                </form>
+            </div>
+
             @if ($contacts->isEmpty())
-                <div class="rounded-lg border border-dashed border-gray-300 bg-white px-6 py-14 text-center shadow-sm sm:px-12">
-                    <div aria-hidden="true" class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-3xl font-light text-indigo-600">+</div>
-                    <h3 class="mt-5 text-xl font-bold text-gray-900">Sua agenda está vazia</h3>
-                    <p class="mx-auto mt-2 max-w-md text-gray-600">Guarde os dados importantes em um só lugar. Adicione seu primeiro contato para começar.</p>
-                    <a href="{{ route('contacts.create') }}" class="mt-6 inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
-                        Adicionar primeiro contato
-                    </a>
-                </div>
+                @if ($search !== '')
+                    <div class="rounded-3xl bg-white p-10 text-center shadow-sm sm:p-12">
+                        <div aria-hidden="true" class="mb-4 text-5xl">🔍</div>
+                        <h3 class="text-xl font-bold text-gray-700">Nenhum contato encontrado</h3>
+                        <p class="mt-2 text-gray-500">Não encontramos resultados para “{{ $search }}”.</p>
+                        <a href="{{ route('contacts.index') }}" class="mt-4 inline-block font-bold text-indigo-600 hover:underline">Ver todos os contatos</a>
+                    </div>
+                @else
+                    <div class="rounded-lg border border-dashed border-gray-300 bg-white px-6 py-14 text-center shadow-sm sm:px-12">
+                        <div aria-hidden="true" class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-3xl font-light text-indigo-600">+</div>
+                        <h3 class="mt-5 text-xl font-bold text-gray-900">Sua agenda está vazia</h3>
+                        <p class="mx-auto mt-2 max-w-md text-gray-600">Guarde os dados importantes em um só lugar. Adicione seu primeiro contato para começar.</p>
+                        <a href="{{ route('contacts.create') }}" class="mt-6 inline-flex items-center justify-center rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                            Adicionar primeiro contato
+                        </a>
+                    </div>
+                @endif
             @else
                 <p class="mb-5 text-sm font-medium text-gray-600">
                     {{ $contacts->count() }} {{ $contacts->count() === 1 ? 'contato' : 'contatos' }}
