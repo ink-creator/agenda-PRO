@@ -71,6 +71,12 @@ class ContactController extends Controller
 
     private function ownedContact(Request $request, Contact $contact): Contact
     {
-        return $request->user()->contacts()->findOrFail($contact->getKey());
+        abort_unless(
+            (int) $contact->user_id === (int) $request->user()->getKey(),
+            403,
+            'Acesso negado.'
+        );
+
+        return $contact;
     }
 }
