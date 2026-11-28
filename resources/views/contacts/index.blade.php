@@ -38,8 +38,12 @@
                     @foreach ($contacts as $contact)
                         <article class="group rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg">
                             <div class="flex min-w-0 items-center gap-4">
-                                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-2xl font-bold uppercase text-white shadow-sm transition duration-300 group-hover:rotate-3 group-hover:bg-indigo-700">
-                                    {{ mb_substr($contact->name, 0, 1) }}
+                                <div class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-indigo-600 text-2xl font-bold uppercase text-white shadow-sm transition duration-300 group-hover:rotate-3 group-hover:bg-indigo-700">
+                                    @if ($contact->photo)
+                                        <img src="{{ asset('storage/' . $contact->photo) }}" alt="Foto de {{ $contact->name }}" class="h-full w-full object-cover">
+                                    @else
+                                        {{ mb_substr($contact->name, 0, 1) }}
+                                    @endif
                                 </div>
                                 <div class="min-w-0">
                                     <h3 class="truncate text-lg font-bold text-gray-900 transition-colors group-hover:text-indigo-700">{{ $contact->name }}</h3>

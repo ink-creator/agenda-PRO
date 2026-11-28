@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Contact;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ContactController extends Controller
@@ -23,7 +24,22 @@ class ContactController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $request->user()->contacts()->create($this->validatedData($request));
+        $data = $this->validatedData($request);
+        unset($data['photo']);
+
+        if ($request->hasFile('photo')) {
+            $photoPath = $request->file('photo')->store('contacts', 'public');
+
+            if (! $photoPath) {
+                return back()
+                    ->withInput($request->except('photo'))
+                    ->withErrors(['photo' => 'Não foi possível salvar a foto. Tente novamente.']);
+            }
+
+            $data['photo'] = $photoPath;
+        }
+
+        $request->user()->contacts()->create($data);
 
         return redirect()
             ->route('contacts.index')
@@ -39,7 +55,30 @@ class ContactController extends Controller
 
     public function update(Request $request, Contact $contact): RedirectResponse
     {
-        $this->ownedContact($request, $contact)->update($this->validatedData($request));
+        $contact = $this->ownedContact($request, $contact);
+        $data = $this->validatedData($request);
+        unset($data['photo']);
+
+        $newPhotoPath = null;
+
+        if ($request->hasFile('photo')) {
+            $newPhotoPath = $request->file('photo')->store('contacts', 'public');
+
+            if (! $newPhotoPath) {
+                return back()
+                    ->withInput($request->except('photo'))
+                    ->withErrors(['photo' => 'Não foi possível salvar a foto. Tente novamente.']);
+            }
+
+            $data['photo'] = $newPhotoPath;
+        }
+
+        $oldPhotoPath = $contact->photo;
+        $contact->update($data);
+
+        if ($newPhotoPath && $oldPhotoPath) {
+            Storage::disk('public')->delete($oldPhotoPath);
+        }
 
         return redirect()
             ->route('contacts.index')
@@ -48,7 +87,13 @@ class ContactController extends Controller
 
     public function destroy(Request $request, Contact $contact): RedirectResponse
     {
-        $this->ownedContact($request, $contact)->delete();
+        $contact = $this->ownedContact($request, $contact);
+        $photoPath = $contact->photo;
+        $contact->delete();
+
+        if ($photoPath) {
+            Storage::disk('public')->delete($photoPath);
+        }
 
         return redirect()
             ->route('contacts.index')
@@ -66,6 +111,7 @@ class ContactController extends Controller
             'email' => ['nullable', 'email', 'max:255'],
             'type' => ['required', 'in:Pessoal,Trabalho,Outros'],
             'notes' => ['nullable', 'string'],
+            'photo' => ['nullable', 'image', 'max:2048'],
         ]);
     }
 

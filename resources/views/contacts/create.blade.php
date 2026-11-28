@@ -11,7 +11,7 @@
                     <h3 class="mt-2 text-xl font-bold text-gray-900">Adicione alguém à sua agenda</h3>
                     <p class="mt-1 text-sm text-gray-600">Preencha as informações abaixo. Você poderá atualizá-las depois.</p>
                 </div>
-                <form method="POST" action="{{ route('contacts.store') }}">
+                <form method="POST" action="{{ route('contacts.store') }}" enctype="multipart/form-data">
                     @include('contacts._form', ['submitLabel' => 'Salvar contato'])
                 </form>
             </div>

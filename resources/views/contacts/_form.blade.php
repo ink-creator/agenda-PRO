@@ -2,6 +2,18 @@
 
 <div class="space-y-6">
     <div>
+        <x-input-label for="photo" value="Foto do contato (opcional)" class="mb-2 font-bold text-gray-700" />
+        @isset($contact)
+            @if ($contact->photo)
+                <img src="{{ asset('storage/' . $contact->photo) }}" alt="Foto atual de {{ $contact->name }}" class="mb-4 h-20 w-20 rounded-xl object-cover shadow-sm">
+            @endif
+        @endisset
+        <input id="photo" name="photo" type="file" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:rounded-full file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:font-semibold file:text-indigo-700 transition-all hover:file:bg-indigo-100">
+        <p class="mt-2 text-sm text-gray-500">Envie uma imagem de até 2 MB. Ao editar, deixe vazio para manter a foto atual.</p>
+        <x-input-error :messages="$errors->get('photo')" class="mt-2" />
+    </div>
+
+    <div>
         <x-input-label for="name" value="Nome completo" class="mb-2 font-bold text-gray-700" />
         <x-text-input id="name" name="name" type="text" class="mt-1 block w-full rounded-lg border-gray-200 py-3 shadow-sm transition focus:border-indigo-500 focus:ring-indigo-500" :value="old('name', $contact->name ?? '')" placeholder="Nome do contato" required autofocus />
         <x-input-error :messages="$errors->get('name')" class="mt-2" />
