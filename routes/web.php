@@ -15,6 +15,7 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard');
 
 Route::middleware(['auth', 'active'])->group(function () {
+    Route::get('/contacts/export/pdf', [ContactController::class, 'exportPdf'])->name('contacts.pdf');
     Route::resource('contacts', ContactController::class);
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

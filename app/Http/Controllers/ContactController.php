@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Contact;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -28,6 +29,14 @@ class ContactController extends Controller
         $contacts = $query->latest()->get();
 
         return view('contacts.index', compact('contacts', 'search'));
+    }
+
+    public function exportPdf()
+    {
+        $contacts = auth()->user()->contacts()->latest()->get();
+        $pdf = Pdf::loadView('contacts.pdf', compact('contacts'));
+
+        return $pdf->download('minha_agenda.pdf');
     }
 
     public function create(): View

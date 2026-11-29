@@ -4,11 +4,17 @@
             <h2 class="text-2xl font-bold leading-tight text-gray-900">
                 {{ __('Minha Agenda') }}
             </h2>
-            <a href="{{ route('contacts.create') }}"
-                class="inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-indigo-600 px-6 py-3 font-bold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-indigo-700 hover:shadow-lg active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
-                <span aria-hidden="true" class="text-xl leading-none">+</span>
-                Adicionar contato
-            </a>
+            <div class="flex gap-2">
+                <a href="{{ route('contacts.pdf') }}"
+                    class="inline-flex items-center rounded-full border border-transparent bg-red-600 px-6 py-3 font-bold uppercase tracking-widest text-white shadow-lg transition-all duration-300 hover:bg-red-700">
+                    📄 PDF
+                </a>
+                <a href="{{ route('contacts.create') }}"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg border border-transparent bg-indigo-600 px-6 py-3 font-bold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-indigo-700 hover:shadow-lg active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                    <span aria-hidden="true" class="text-xl leading-none">+</span>
+                    Adicionar contato
+                </a>
+            </div>
         </div>
     </x-slot>
 
