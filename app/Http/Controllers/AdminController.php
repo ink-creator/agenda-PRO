@@ -32,6 +32,6 @@ class AdminController extends Controller
 
         $user->update(['active' => ! $user->active]);
 
-        return back()->with('success', 'Status do usuário atualizado com sucesso.');
+        return back()->with('update', 'Status do usuário atualizado!');
     }
 }

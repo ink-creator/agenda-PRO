@@ -65,7 +65,7 @@ class ContactController extends Controller
 
         return redirect()
             ->route('contacts.index')
-            ->with('success', 'Contato salvo com sucesso!');
+            ->with('success', 'Contato cadastrado com sucesso!');
     }
 
     public function edit(Request $request, Contact $contact): View
@@ -104,7 +104,7 @@ class ContactController extends Controller
 
         return redirect()
             ->route('contacts.index')
-            ->with('success', 'Contato atualizado com sucesso!');
+            ->with('update', 'Contato atualizado com sucesso!');
     }
 
     public function destroy(Request $request, Contact $contact): RedirectResponse
@@ -119,7 +119,7 @@ class ContactController extends Controller
 
         return redirect()
             ->route('contacts.index')
-            ->with('success', 'Contato excluído com sucesso!');
+            ->with('delete', 'Contato removido com sucesso!');
     }
 
     /**

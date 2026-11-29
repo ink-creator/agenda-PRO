@@ -20,13 +20,6 @@
 
     <div class="min-h-screen bg-gray-50 py-10 sm:py-12">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            @if (session('success'))
-                <div role="status" class="mb-6 flex items-center rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800 shadow-sm">
-                    <span aria-hidden="true" class="mr-3 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 font-bold">✓</span>
-                    {{ session('success') }}
-                </div>
-            @endif
-
             <div class="mb-8">
                 <form action="{{ route('contacts.index') }}" method="GET" class="flex flex-col gap-3 sm:flex-row">
                     <div class="group relative min-w-0 flex-1">
