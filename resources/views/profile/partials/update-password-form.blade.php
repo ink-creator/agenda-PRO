@@ -32,7 +32,9 @@
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <button type="submit" class="transform rounded-2xl bg-indigo-600 px-8 py-3 text-xs font-bold uppercase tracking-widest text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-indigo-700 active:scale-95">
+                {{ __('Salvar Alterações') }}
+            </button>
 
             @if (session('status') === 'password-updated')
                 <p
